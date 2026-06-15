@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quetzal Run</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+  <canvas id="gameCanvas" width="1280" height="720" aria-label="Juego Quetzal Run"></canvas>
+
+  <main class="game-ui">
+    <section id="menuOverlay" class="menu-overlay" aria-labelledby="gameTitle">
+      <div class="menu-card">
+        <header class="menu-header">
+          <img class="brand-mark" src="assets/quetzal-emblem.svg" alt="Emblema de Quetzalcoatl">
+          <div>
+            <p class="kicker">Snake ritual</p>
+            <h1 id="gameTitle">Quetzal Run</h1>
+            <p>Entra a la arena, recoge soles y evita chocar contra muros o jugadores.</p>
+          </div>
+          <button class="page-theme-toggle" type="button" aria-label="Cambiar modo de color" aria-pressed="false" data-theme-toggle="page">&#9790;</button>
+        </header>
+
+        <form id="setupForm" class="setup-form" novalidate>
+          <fieldset class="mode-field">
+            <legend>Modo</legend>
+            <label class="mode-option">
+              <input type="radio" name="mode" value="1" checked>
+              <span>1 jugador</span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="mode" value="2">
+              <span>2 jugadores</span>
+            </label>
+          </fieldset>
+
+          <div class="players-form">
+            <div class="field-group">
+              <label for="playerOne">Jugador 1</label>
+              <input id="playerOne" name="playerOne" type="text" autocomplete="off" placeholder="Nombre jugador 1">
+              <p id="playerOneError" class="error-message" hidden>Usa 2 a 18 caracteres: letras, numeros y espacios.</p>
+            </div>
+
+            <div id="playerTwoGroup" class="field-group" hidden>
+              <label for="playerTwo">Jugador 2</label>
+              <input id="playerTwo" name="playerTwo" type="text" autocomplete="off" placeholder="Nombre jugador 2">
+              <p id="playerTwoError" class="error-message" hidden>Usa 2 a 18 caracteres y un nombre distinto.</p>
+            </div>
+          </div>
+
+          <div id="messageBox" class="message-box" aria-live="polite">Carga jugadores y presiona iniciar.</div>
+
+          <div class="menu-actions">
+            <button id="startButton" class="primary-action" type="submit">Jugar</button>
+            <button id="resetButton" class="secondary-action" type="button">Reiniciar</button>
+          </div>
+        </form>
+
+        <section class="quick-info" aria-label="Controles del juego">
+          <p><strong>J1:</strong> W A S D</p>
+          <p><strong>J2:</strong> flechas</p>
+          <p><strong>Pausa:</strong> espacio</p>
+          <p><strong>Reinicio:</strong> R</p>
+          <p><strong>Vidas:</strong> 3</p>
+          <p><strong>Meta:</strong> 15 soles</p>
+        </section>
+
+        <section class="ranking-box" aria-labelledby="rankingTitle">
+          <div class="ranking-head">
+            <h2 id="rankingTitle">Top jugadores</h2>
+            <button id="clearRankingButton" class="text-button" type="button">Limpiar</button>
+          </div>
+          <div id="rankingList" class="ranking-list" aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="hud" class="hud" aria-label="Informacion de partida" hidden>
+      <div class="hud-left">
+        <div class="hud-logo">
+          <img src="assets/aztec-sun.svg" alt="">
+          <span>Quetzal Run</span>
+        </div>
+        <article class="score-pill player-one-card">
+          <span id="labelOne">J1</span>
+          <strong id="scoreOne">0</strong>
+          <small id="livesOne">Vidas 3</small>
+        </article>
+        <article id="scoreTwoCard" class="score-pill player-two-card" hidden>
+          <span id="labelTwo">J2</span>
+          <strong id="scoreTwo">0</strong>
+          <small id="livesTwo">Vidas 3</small>
+        </article>
+        <article class="score-pill state-pill">
+          <span>Estado</span>
+          <strong id="gameState">Listo</strong>
+        </article>
+        <article class="score-pill level-pill">
+          <span>Nivel</span>
+          <strong id="levelText">1</strong>
+          <small id="sunProgress">0/15 soles</small>
+        </article>
+      </div>
+
+      <div class="hud-actions">
+        <button id="pauseButton" class="hud-button" type="button">Pausar</button>
+        <button id="quickResetButton" class="hud-button icon-button" type="button" aria-label="Reiniciar partida con R">R</button>
+        <button id="menuButton" class="hud-button" type="button">Menu</button>
+        <button class="hud-button icon-button" type="button" aria-label="Cambiar modo de color" aria-pressed="false" data-theme-toggle="hud">&#9790;</button>
+      </div>
+    </section>
+
+    <section id="pauseOverlay" class="pause-overlay" aria-live="polite" hidden>
+      <div>
+        <h2>Pausa</h2>
+        <p>Presiona espacio para continuar.</p>
+      </div>
+    </section>
+
+    <section class="touch-controls" aria-label="Controles tactiles">
+      <div class="touch-pad" data-pad="one">
+        <p>J1</p>
+        <div class="dpad">
+          <button type="button" data-player="one" data-dir="up">&#8593;</button>
+          <button type="button" data-player="one" data-dir="left">&#8592;</button>
+          <button type="button" data-player="one" data-dir="down">&#8595;</button>
+          <button type="button" data-player="one" data-dir="right">&#8594;</button>
+        </div>
+      </div>
+      <div id="touchPadTwo" class="touch-pad" data-pad="two" hidden>
+        <p>J2</p>
+        <div class="dpad">
+          <button type="button" data-player="two" data-dir="up">&#8593;</button>
+          <button type="button" data-player="two" data-dir="left">&#8592;</button>
+          <button type="button" data-player="two" data-dir="down">&#8595;</button>
+          <button type="button" data-player="two" data-dir="right">&#8594;</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="floating-actions" role="group" aria-label="Accesos rapidos">
+    <button class="floating-theme-toggle" type="button" aria-label="Cambiar modo de color" aria-pressed="false" data-theme-toggle="floating">&#9790;</button>
+    <a class="back-to-top" href="#top" aria-label="Volver arriba">&#8593;</a>
+  </div>
+
+  <script src="js/validaciones.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

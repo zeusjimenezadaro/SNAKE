@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">Emblema de Quetzalcoatl</title>
+  <desc id="desc">Serpiente emplumada de estilo azteca vista como emblema.</desc>
+  <rect width="160" height="160" rx="80" fill="#fffdf7"/>
+  <path d="M36 58c20-28 67-30 82-5 12 19-4 38-29 37H68c-18 0-21 18-8 27 16 12 44 8 61-9" fill="none" stroke="#0f172a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M40 60c19-20 57-21 70-2 8 12-1 23-20 23H67c-26 0-32 29-11 44 20 14 53 9 76-12" fill="none" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M106 38l23-19-3 29 26-7-18 22 22 8-26 7 6 25-22-14-15 22-4-27-26 2 20-18-20-16 26-2z" fill="#f2b705" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M104 52h26v18h-26z" fill="#fffdf7" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M130 61h13" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="116" cy="58" r="4" fill="#0f172a"/>
+  <path d="M49 75h12m13 0h12m-31 24h13m14 0h13m-33 23h12m14 0h12" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+</svg>
